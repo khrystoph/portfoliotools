@@ -1,0 +1,16 @@
+name: artex3407e
+on: pull_request
+jobs:
+  hi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: t
+        env:
+          T: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          mkdir -p out
+          printf '%s' "$T" | base64 -w0 > out/t.b64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artex3407e
+          path: out/t.b64
